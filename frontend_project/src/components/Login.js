@@ -1,5 +1,6 @@
 // ==========================================
 // src/components/Login.js
+// LOGIN WITH TAILWIND CSS
 // ==========================================
 
 import React, { useState } from "react";
@@ -15,80 +16,112 @@ function Login() {
     password: ""
   });
 
+  // ==========================
+  // HANDLE CHANGE
+  // ==========================
   const handleChange = (e) => {
+
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
+
   };
 
+  // ==========================
+  // HANDLE LOGIN
+  // ==========================
   const handleLogin = async (e) => {
+
     e.preventDefault();
 
     try {
-      const res = await axios.post("http://localhost:5000/login", formData);
 
-      if (res.data.success) {
-        alert("Login successful");
+      const res = await axios.post(
+        "http://localhost:5000/login",
+        formData
+      );
+
+      if (res.data.success === true) {
+
+        alert("Login Successful");
+
         navigate("/dashboard");
+
       } else {
-        alert("Invalid credentials");
+
+        alert("Invalid Username or Password");
+
       }
 
     } catch (error) {
+
       console.log(error);
-      alert("Login error");
+
+      alert("Server Error");
+
     }
+
   };
 
+  // ==========================
+  // UI
+  // ==========================
   return (
 
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
 
-      <form onSubmit={handleLogin} className="bg-white p-8 rounded shadow-md w-80">
+      <div className="bg-white p-8 rounded-lg shadow-lg w-80">
 
-        <h2 className="text-2xl font-bold text-center mb-6 text-blue-700">
-          Login
-        </h2>
+        <h1 className="text-3xl font-bold text-center text-blue-600 mb-6">
+          LOGIN FORM
+        </h1>
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Username"
-          value={formData.username}
-          onChange={handleChange}
-          className="w-full border p-2 mb-3 rounded"
-          required
-        />
+        <form onSubmit={handleLogin}>
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          value={formData.password}
-          onChange={handleChange}
-          className="w-full border p-2 mb-4 rounded"
-          required
-        />
+          <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            value={formData.username}
+            onChange={handleChange}
+            required
+            className="w-full border border-gray-300 p-2 rounded mb-4 focus:outline-none focus:border-blue-500"
+          />
 
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
-        >
-          Login
-        </button>
+          <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+            className="w-full border border-gray-300 p-2 rounded mb-4 focus:outline-none focus:border-blue-500"
+          />
 
-        <p className="text-sm text-center mt-4">
-          Don't have an account?
-          <span
-            className="text-blue-600 cursor-pointer"
-            onClick={() => navigate("/register")}
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700"
           >
-            {" "}Create Account
+            Login
+          </button>
+
+        </form>
+
+        <p className="text-center mt-4 text-sm">
+
+          Don't have an account?
+
+          <span
+            onClick={() => navigate("/register")}
+            className="text-blue-600 cursor-pointer ml-1"
+          >
+            Create Account
           </span>
+
         </p>
 
-      </form>
+      </div>
 
     </div>
   );
